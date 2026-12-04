@@ -34,7 +34,7 @@ load_dotenv(Path(__file__).with_name(".env"), encoding="utf-8-sig")
 # ─────────────────────────────────────────────────────────────
 def launch_from_ide():
     cmd = [sys.executable, "-m", "streamlit", "run", os.path.abspath(__file
-           "--server.showEmailPro
+           "--server.showEmailPro"
     flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)  # Windows: 새 창에서 
     subprocess.Popen(cmd, creationflags=fl
                      cwd=os.path.dirname(os.pat
