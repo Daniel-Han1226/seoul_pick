@@ -44,7 +44,7 @@ def launch_from_ide():
 
 
 # ─────────────────────────────────────────────────────────────
-# 1. 장소 목록 (실시간 도시데이터 매뉴얼 V8.5, 121곳)
+# 1. 장소 목록 (실시간 도시데이터 매뉴얼 기준)
 # ─────────────────────────────────────────────────────────────
 def split(text):
     return [name.strip() for name in text.split("|") if name.strip()]
@@ -57,23 +57,23 @@ PLACES = {
         "잠실 관광특구|종로·청계 관광특구|홍대 관광특구"),
     "공원": split(
         "강서한강공원|고척돔|광나루한강공원|광화문광장|국립중앙박물관·용산가족공원|"
-        "난지한강공원|남산공원|노들섬|뚝섬한강공원|망원한강공원|반포한강공원|보라매공원|"
-        "북서울꿈의숲|서대문독립공원|서리풀공원·몽마르뜨공원|서울대공원|서울숲공원|"
-        "송현녹지광장|아차산|안양천|양화한강공원|어린이대공원|여의도한강공원|여의서로|"
-        "올림픽공원|월드컵공원|응봉산|이촌한강공원|잠실종합운동장|잠실한강공원|"
-        "잠원한강공원|청계산|홍제폭포"),
+        "낙산공원·이화마을|난지한강공원|남산공원|노들섬|뚝섬한강공원|망원한강공원|"
+        "반포한강공원|보라매공원|북서울꿈의숲|서대문독립공원|서리풀공원·몽마르뜨공원|"
+        "서울대공원|서울숲공원|송현녹지광장|아차산|안양천|양화한강공원|어린이대공원|"
+        "여의도한강공원|올림픽공원|월드컵공원|응봉산|이촌한강공원|잠실종합운동장|"
+        "잠실한강공원|잠원한강공원|청계산|홍제폭포"),
     "발달상권": split(
         "가락시장|가로수길|광장(전통)시장|김포공항|남대문시장|노량진|덕수궁길·정동길|"
-        "북창동 먹자골목|북촌한옥마을|서촌|성수카페거리|송리단길·호수단길|신촌 스타광장|"
-        "압구정로데오거리|여의도|연남동|영등포 타임스퀘어|용리단길|이태원 앤틱가구거리|"
-        "익선동|인사동|잠실롯데타워·석촌호수|창동 신경제 중심지|청담동 명품거리|"
-        "청량리 제기동 일대 전통시장|해방촌·경리단길|DDP(동대문디자인플라자)|"
-        "DMC(디지털미디어시티)"),
+        "방배역 먹자골목|북창동 먹자골목|북촌한옥마을|서촌|성수카페거리|송리단길·호수단길|"
+        "신촌 스타광장|압구정로데오거리|여의도|연남동|영등포 타임스퀘어|용리단길|"
+        "이태원 앤틱가구거리|익선동|인사동|잠실롯데타워·석촌호수|창동 신경제 중심지|"
+        "청담동 명품거리|청량리 제기동 일대 전통시장|해방촌·경리단길|"
+        "DDP(동대문디자인플라자)|DMC(디지털미디어시티)"),
     "인구밀집지역": split(
         "가산디지털단지역|강남역|건대입구역|고덕역|고속터미널역|교대역|구로디지털단지역|"
         "구로역|군자역|대림역|동대문역|뚝섬역|미아사거리역|발산역|사당역|삼각지역|"
-        "서울대입구역|서울식물원·마곡나루역|서울역|선릉역|성신여대입구역|수유역|숭례문|"
-        "시의회 앞|신논현역·논현역|신도림역|신림역|신정네거리역|신촌·이대역|쌍문역|"
+        "서울대입구역|서울식물원·마곡나루역|서울역|선릉역|성신여대입구역|수유역|"
+        "신논현역·논현역|신도림역|신림역|신정네거리역|신촌·이대역|쌍문역|"
         "양재역|역삼역|연신내역|오목교역·목동운동장|왕십리역|용산역|이태원역|잠실새내역|"
         "잠실역|장지역|장한평역|천호역|총신대입구(이수)역|충정로역|합정역|혜화역|"
         "홍대입구역(2호선)|회기역"),
@@ -82,9 +82,9 @@ CATEGORY_OF = {name: cat for cat, names in PLACES.items() for name in names}
 
 DEFAULT_PLACES = [
     "광화문·덕수궁", "경복궁", "창덕궁·종묘", "명동 관광특구", "홍대 관광특구",
-    "남산공원", "서울숲공원", "여의도한강공원", "북촌한옥마을", "익선동", "성수카페거리",
-    "국립중앙박물관·용산가족공원", "DDP(동대문디자인플라자)", "잠실롯데타워·석촌호수",
-    "영등포 타임스퀘어",
+    "이태원 관광특구", "남산공원", "서울숲공원", "여의도한강공원", "북촌한옥마을",
+    "익선동", "성수카페거리", "국립중앙박물관·용산가족공원", "DDP(동대문디자인플라자)",
+    "잠실롯데타워·석촌호수", "영등포 타임스퀘어",
 ]
 # 실내에서 시간을 보낼 곳이 있는 장소 (직접 수정 가능한 자체 분류)
 INDOOR_FRIENDLY = {
@@ -125,10 +125,10 @@ def parse_citydata(xml_bytes):
     root = ET.fromstring(xml_bytes)
     city = root.find(".//CITYDATA")
     if city is None:  # 인증키 오류, 장소명 오류 등
-        code = root.findtext(".//RESULT.CODE") or root.findtext(".//CODE") or "?"
+        code = root.findtext(".//RESULT.CODE") or root.findtext(".//CODE") or ""
         msg = (root.findtext(".//RESULT.MESSAGE") or root.findtext(".//MESSAGE")
                or "데이터가 없습니다.")
-        raise ValueError(f"{code} {msg.strip()}")
+        raise ValueError(f"{code} {msg.strip()}".strip())
 
     live = city.find("./LIVE_PPLTN_STTS/LIVE_PPLTN_STTS")
     if live is None:
@@ -171,9 +171,9 @@ def fetch_place(api_key, place):
 def fetch_many(api_key, places):
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda p: fetch_place(api_key, p), places))
-    data = {p: d for p, d, _ in results if d}
-    errors = {p: e for p, _, e in results if e}
-    fetched_at = datetime.now(KST).strftime("%H:%M")
+    data = {p: d for p, d, _ in results if d is not None}
+    errors = {p: e for p, _, e in results if e is not None}
+    fetched_at = datetime.now(KST).strftime("%H:%M:%S")
     return data, errors, fetched_at
 
 
@@ -182,21 +182,24 @@ def fetch_many(api_key, places):
 # ─────────────────────────────────────────────────────────────
 def outing_score(level, w, indoor):
     crowd = LEVELS.get(level, UNKNOWN_LEVEL)[1]
+
     raining = w.get("PRECPT_TYPE", "") not in ("", "-", "없음", "정보없음")
-    rain = 20 if not raining else (15 if indoor else 3)
-    bad_dust = 8 if indoor else 2
+    rain = 20 if not raining else (15 if indoor else 5)
+
+    bad_dust = 8 if indoor else 3
     dust = {"좋음": 15, "보통": 11, "나쁨": bad_dust, "매우나쁨": bad_dust}.get(
         w.get("PM10_INDEX", "").replace(" ", ""), 8)
+
     temp = to_float(w.get("TEMP"))
     if temp is None:
         comfort = 5
     elif 10 <= temp <= 26:
         comfort = 10
-    elif 0 <= temp <= 30:
+    elif 0 <= temp < 10 or 26 < temp <= 32:
         comfort = 6
     else:
         comfort = 5 if indoor else 2
-    return crowd + rain + dust + comfort
+    return int(crowd + rain + dust + comfort)
 
 
 def parking_rows(parking):
@@ -205,13 +208,13 @@ def parking_rows(parking):
         total, parked = to_float(p.get("CPCTY")), to_float(p.get("CUR_PRK_CNT"))
         free = None
         if p.get("CUR_PRK_YN") == "Y" and total is not None and parked is not None:
-            free = max(int(total - parked), 0)  # CUR_PRK_CNT = 주차된 차량 수로 해석
+            free = max(int(total - parked), 0)  # CUR_PRK_CNT = 주차된 차량 수
         rows.append({
-            "주차장": p.get("PRK_NM", "-"),
+            "주차장": p.get("PRK_NM", ""),
             "전체 면수": None if total is None else int(total),
             "남은 면수(추정)": free,
-            "기본요금(원)": p.get("RATES") or "-",
-            "주소": p.get("ROAD_ADDR") or p.get("ADDRESS") or "-",
+            "기본요금(원)": p.get("RATES", ""),
+            "주소": p.get("ROAD_ADDR") or p.get("ADDRESS", ""),
         })
     return rows
 
@@ -234,14 +237,16 @@ def build_table(data):
             "순서": LEVELS.get(level, UNKNOWN_LEVEL)[0],
             "추정인구": None if low is None or high is None else int((low + high) / 2),
             "기온": to_float(w.get("TEMP")),
-            "강수": w.get("PRECPT_TYPE") or "-",
-            "미세먼지": w.get("PM10_INDEX") or "-",
-            "초미세먼지": w.get("PM25_INDEX") or "-",
-            "도로소통": d["road"].get("ROAD_TRAFFIC_IDX") or "-",
+            "강수": w.get("PRECPT_TYPE", "-") or "-",
+            "미세먼지": w.get("PM10_INDEX", "-") or "-",
+            "초미세먼지": w.get("PM25_INDEX", "-") or "-",
+            "도로소통": d["road"].get("ROAD_TRAFFIC_IDX", "-") or "-",
             "주차가능": sum(free) if free else None,
             "추천점수": outing_score(level, w, indoor),
         })
-    table = pd.DataFrame(rows).astype({"추정인구": "Int64", "주차가능": "Int64"})
+    table = pd.DataFrame(rows)
+    for col in ("추정인구", "주차가능"):
+        table[col] = pd.to_numeric(table[col], errors="coerce").astype("Int64")
     return table.sort_values(["순서", "추정인구"], na_position="last").reset_index(drop=True)
 
 
@@ -295,12 +300,13 @@ def badge(level):
 
 
 def temp_text(value):
-    return "-" if pd.isna(value) else f"{value:.1f}℃"
+    return "-" if pd.isna(value) else f"{value:.1f}°C"
 
 
 def level_color():
-    return alt.Color("혼잡도:N", legend=alt.Legend(orient="top"), scale=alt.Scale(
-        domain=list(LEVELS), range=[v[2] for v in LEVELS.values()]))
+    return alt.Color("혼잡도:N", legend=alt.Legend(orient="top"),
+                     scale=alt.Scale(domain=list(LEVELS),
+                                     range=[v[2] for v in LEVELS.values()]))
 
 
 def render_stats(table, fetched_at):
@@ -321,6 +327,7 @@ def render_top3(table):
     if pool.empty:
         st.info("추천할 장소가 없습니다. 다른 장소를 더 선택해 보세요.")
         return
+
     calm = pool[pool["혼잡도"].isin(["여유", "보통"])]
     if calm.empty:
         st.warning("지금은 '여유·보통'인 곳이 없어, 점수가 높은 순서로 보여드립니다.")
@@ -330,17 +337,17 @@ def render_top3(table):
     columns = st.columns(3)
     for i, (column, (_, row)) in enumerate(zip(columns, top.iterrows())):
         people = "-" if pd.isna(row["추정인구"]) else f"약 {row['추정인구']:,}명"
-        parking = "정보 없음" if pd.isna(row["주차가능"]) else f"약 {row['주차가능']:,}면"
+        parking = "정보 없음" if pd.isna(row["주차가능"]) else f"약 {row['주차가능']:,}대"
         column.markdown(f"""
 <div class="card" style="--c:{color_of(row['혼잡도'])}">
-  <div class="rank">{['🥇', '🥈', '🥉'][i]} {i + 1}순위 · {html.escape(row['분류'])}</div>
-  <div class="name">{html.escape(row['장소'])}</div>
-  {badge(row['혼잡도'])}
-  <div class="score">{row['추천점수']}<span style="font-size:14px"> / 100점</span></div>
-  <div class="bar"><i style="width:{row['추천점수']}%"></i></div>
-  <div class="memo">👥 {people}<br>
-  🌡️ {temp_text(row['기온'])} · 😷 {html.escape(row['미세먼지'])}<br>
-  🅿️ 주차 여유 {parking}</div>
+<div class="rank">{['🥇', '🥈', '🥉'][i]} {i + 1}순위 · {html.escape(row['분류'])}</div>
+<div class="name">{html.escape(row['장소'])}</div>
+{badge(row['혼잡도'])}
+<div class="score">{row['추천점수']}<span style="font-size:14px"> / 100점</span></div>
+<div class="bar"><i style="width:{row['추천점수']}%"></i></div>
+<div class="memo">👥 {people}<br>
+🌡️ {temp_text(row['기온'])} · 😷 {html.escape(row['미세먼지'])}<br>
+🅿️ 주차 여유 {parking}</div>
 </div>""", unsafe_allow_html=True)
 
 
@@ -352,12 +359,13 @@ def render_ranking(table):
     view["혼잡도"] = view["혼잡도"].map(
         lambda x: f"{LEVELS.get(x, UNKNOWN_LEVEL)[3]} {x}")
     st.dataframe(
-        view[["순위", "장소", "분류", "혼잡도", "추정인구", "기온",
+        view[["순위", "장소", "분류", "혼잡도", "추정인구", "기온", "강수",
               "미세먼지", "도로소통", "주차가능"]],
         hide_index=True, width="stretch",
         column_config={"기온": st.column_config.NumberColumn("기온(℃)", format="%.1f")})
 
-    chart_data = table.dropna(subset=["추정인구"])
+    chart_data = table.dropna(subset=["추정인구"]).copy()
+    chart_data["추정인구"] = chart_data["추정인구"].astype(int)
     chart = alt.Chart(chart_data).mark_bar(cornerRadiusEnd=6).encode(
         x=alt.X("추정인구:Q", title="추정 인구 (평균, 명)"),
         y=alt.Y("장소:N", sort="x", title=None, axis=alt.Axis(labelLimit=220)),
@@ -376,6 +384,8 @@ def render_outing(table):
         tip = "😷 미세먼지가 나빠요. 실내 활동이 가능한 곳을 권합니다."
     elif pd.notna(best["기온"]) and best["기온"] < 10:
         tip = "🧣 날이 쌀쌀해요. 따뜻하게 입고 나가세요."
+    elif pd.notna(best["기온"]) and best["기온"] >= 28:
+        tip = "🥵 날이 더워요. 물을 챙기고 그늘이나 실내 휴식 장소를 함께 확인하세요."
     else:
         tip = "🚶 현재 날씨와 혼잡도를 확인하고 나들이를 즐겨보세요."
 
@@ -383,7 +393,7 @@ def render_outing(table):
 <div class="best">오늘의 SEOUL PICK 1위<br>
 <span class="pick">{html.escape(best['장소'])}</span>{badge(best['혼잡도'])}<br>
 추천 점수 <b>{best['추천점수']}점</b> · {temp_text(best['기온'])}
- · 미세먼지 {html.escape(best['미세먼지'])}<br>{tip}</div>""", unsafe_allow_html=True)
+· 미세먼지 {html.escape(best['미세먼지'])}<br>{tip}</div>""", unsafe_allow_html=True)
 
     st.dataframe(
         ranked[["장소", "분류", "추천점수", "혼잡도", "기온", "강수",
@@ -435,15 +445,16 @@ def render_detail(data, table):
         if not forecast.empty:
             chart = alt.Chart(forecast).mark_bar(cornerRadiusEnd=5).encode(
                 x=alt.X("시각:N", sort=None, title=None),
-                y=alt.Y("예상인구:Q", title="예상 인구 (최댓값)"),
+                y=alt.Y("예상인구:Q", title="예상 인구 (최대, 명)"),
                 color=level_color(),
                 tooltip=["시각", "혼잡도", "예상인구"],
-            ).properties(height=280)
+            ).properties(height=260)
             st.altair_chart(chart, width="stretch")
             best = forecast.assign(
                 순서=forecast["혼잡도"].map(lambda x: LEVELS.get(x, UNKNOWN_LEVEL)[0])
             ).sort_values(["순서", "예상인구"]).iloc[0]
-            st.success(f"예측 구간 중 가장 한산한 시각: {best['시각']} ({best['혼잡도']})")
+            st.success(f"예측 구간 중 가장 한산한 시각: {best['시각']} "
+                       f"({best['혼잡도']}, 최대 {int(best['예상인구']):,}명)")
 
     st.markdown("#### 🚗 교통 · 주차")
     c = st.columns(2)
@@ -460,7 +471,8 @@ def render_detail(data, table):
         parking = pd.DataFrame(rows).astype(
             {"전체 면수": "Int64", "남은 면수(추정)": "Int64"})
         st.dataframe(parking, hide_index=True, width="stretch")
-        st.caption("남은 면수는 '전체 면수 − 현재 주차 대수'로 계산했습니다. 빈칸은 실시간 미제공입니다.")
+        st.caption("남은 면수는 '전체 면수 − 현재 주차 대수'로 계산했습니다. "
+                   "빈칸은 실시간 미제공입니다.")
     else:
         st.info("이 장소는 제공되는 주차장 정보가 없습니다.")
 
@@ -479,7 +491,8 @@ def set_selection(mode):
             picked = []
         st.session_state[f"places_{category}"] = picked
     if mode != "none":
-        st.session_state["categories"] = list(PLACES)
+        st.session_state["categories"] = [
+            c for c in PLACES if st.session_state[f"places_{c}"]]
 
 
 def render_selector():
@@ -500,10 +513,11 @@ def render_selector():
                               key="categories")
         places = []
         for category, names in PLACES.items():
-            if category in categories:
+            if category in (categories or []):
                 places += st.pills(f"**{category}** ({len(names)}곳)", names,
-                                   selection_mode="multi", key=f"places_{category}")
-        st.caption(f"현재 {len(places)}곳 선택 (장소당 API 1회 호출)")
+                                   selection_mode="multi",
+                                   key=f"places_{category}") or []
+    st.caption(f"현재 {len(places)}곳 선택 (장소당 API 1회 호출)")
     return places
 
 
@@ -514,12 +528,12 @@ def get_api_key():
     """Streamlit Secrets → .env 순서. 이름은 seoulkey 또는 SEOUL_API_KEY"""
     for name in ("seoulkey", "SEOUL_API_KEY"):
         try:
-            value = st.secrets.get(name, "")
+            value = st.secrets.get(name)
         except Exception:  # secrets.toml 파일이 없는 경우
-            value = ""
-        value = (value or os.getenv(name, "")).strip()
+            value = None
+        value = value or os.getenv(name, "")
         if value:
-            return value
+            return str(value).strip()
     return ""
 
 
@@ -538,21 +552,21 @@ def main():
 
     with st.expander("📌 프로젝트 설명서 보기"):
         st.markdown("""
-**SEOUL PICK**은 서울 열린데이터광장의 **서울시 실시간 도시데이터 API**로
+SEOUL PICK은 서울 열린데이터광장의 서울시 실시간 도시데이터 API로
 서울 주요 관광지·번화가의 혼잡도, 날씨, 도로 소통, 주차 정보를 비교하는 서비스입니다.
 
-- **실시간 혼잡도 조회**: 추정 인구와 혼잡 단계(여유·보통·약간 붐빔·붐빔)
-- **비교 및 순위**: 선택한 명소를 한산한 순서로 정렬
-- **나들이 추천**: 혼잡도·강수·미세먼지·기온을 합산해 장소 제안
-- **상세 조회**: 시간대별 예측, 도로 소통, 지하철역, 주차장
-- **사용 순서**: 장소 선택 → TOP 3 확인 → 상세 탭에서 교통·주차 확인
+- 실시간 혼잡도 조회: 추정 인구와 혼잡 단계(여유·보통·약간 붐빔·붐빔)
+- 비교 및 순위: 선택한 명소를 한산한 순서로 정렬
+- 나들이 추천: 혼잡도·강수·미세먼지·기온을 합산해 장소 제안
+- 상세 조회: 시간대별 예측, 도로 소통, 지하철역, 주차장
+- 사용 순서: 장소 선택 → TOP 3 확인 → 상세 탭에서 교통·주차 확인
 """)
 
     with st.sidebar:
         st.header("⚙️ 조회 설정")
         api_key = get_api_key()
         if not api_key:
-            api_key = st.text_input("서울 열린데이터광장 인증키", type="password").strip()
+            api_key = st.text_input("서울 열린데이터광장 인증키", type="password")
         place_filter = st.radio("선호 나들이 유형",
                                 ["전체 보기", "실내 가능 장소만", "야외/공원 위주"])
         if st.button("🔄 실시간 데이터 새로고침", width="stretch"):
